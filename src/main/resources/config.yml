@@ -1,0 +1,30 @@
+# SwagElevators Configuration
+
+elevators:
+  # Cooldown between teleports (in milliseconds)
+  # Prevents spam-teleporting
+  # Default: 200ms (0.2 seconds) - very responsive
+  # Increase if players spam elevators too fast
+  cooldown-ms: 200
+  
+  # Maximum distance to search for next elevator (in blocks)
+  # Recommended: 256 (full world height)
+  max-search-distance: 256
+  
+  # Sound played when teleporting
+  # Valid sounds: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html
+  teleport-sound: ENTITY_ENDERMAN_TELEPORT
+  
+  # Particle effect shown when teleporting
+  # Valid particles: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html
+  teleport-particle: PORTAL
+  
+  # Number of particles to spawn
+  particle-count: 50
+
+  # Error messages (only shown when teleport fails)
+  no-floor-above: "&c[SwagElevators] No floor above!"
+  no-floor-below: "&c[SwagElevators] No floor below!"
+
+  # Show the destination floor's name in the action bar after teleporting
+  show-floor-name: true

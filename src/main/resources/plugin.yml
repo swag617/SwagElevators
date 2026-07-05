@@ -1,0 +1,23 @@
+name: SwagElevators
+version: ${project.version}
+main: com.swag.elevators.SwagElevatorsPlugin
+api-version: 1.21
+author: SwagDev
+description: Simple shulker-based elevators. Shift to go down, jump to go up.
+
+commands:
+  elevators:
+    description: SwagElevators commands
+    usage: /elevators give <player> [color] [amount]
+    aliases: [ele, elevator]
+
+permissions:
+  swagelevators.give:
+    description: Allows giving elevator shulkers via command
+    default: op
+  swagelevators.use:
+    description: Allows using elevators (shift/jump to teleport)
+    default: true
+  swagelevators.dye:
+    description: Allows dyeing elevator shulkers
+    default: true

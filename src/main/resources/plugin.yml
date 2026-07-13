@@ -5,6 +5,8 @@ api-version: 1.21
 author: SwagDev
 description: Simple shulker-based elevators. Shift to go down, jump to go up.
 
+softdepend: [SwagAPI]
+
 commands:
   elevators:
     description: SwagElevators commands

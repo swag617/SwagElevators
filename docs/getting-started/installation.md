@@ -5,7 +5,11 @@
 - **Paper or Spigot** 1.21.1+ (the plugin declares `api-version: 1.21` in `plugin.yml`)
 - **Java 17** or higher
 
-SwagElevators has no soft dependencies — it does not require Vault, PlaceholderAPI, or any economy plugin.
+SwagElevators does not require Vault, PlaceholderAPI, or any economy plugin. It lists
+[SwagAPI](https://github.com/swag617/SwagAPI) as a soft dependency (`softdepend` in `plugin.yml`)
+purely as a load-order hint — if SwagAPI is installed, SwagElevators loads after it, leaving room
+for a shared-service integration later. No SwagAPI services are called today, so installing it is
+entirely optional and has no effect on current functionality.
 
 ## Steps
 

@@ -107,6 +107,7 @@ src/main/
 ### Dependencies:
 - Spigot API 1.21.1+
 - Java 17+
+- [SwagAPI](https://github.com/swag617/SwagAPI) *(optional, softdepend)* — purely a load-order hint so SwagElevators starts after SwagAPI if it's present; no SwagAPI services are used yet
 
 ### Performance:
 - **RAM**: ~2MB

@@ -42,7 +42,10 @@ SwagElevators turns shulker boxes into vertical elevators. Place one or more ele
 | Java 17+ | Yes |
 | Any economy/permissions plugin | No |
 | Vault / PlaceholderAPI | No |
+| [SwagAPI](https://github.com/swag617/SwagAPI) | No *(softdepend, load-order hint only — no services used yet)* |
 
-> SwagElevators has zero soft dependencies — it only needs the Spigot/Paper API.
+> Functionally, SwagElevators only needs the Spigot/Paper API. SwagAPI is listed as a soft
+> dependency purely so SwagElevators loads after it when both are present, in case a future
+> feature wants a shared SwagAPI service — nothing calls into SwagAPI today.
 
 > **Download / Source:** [GitHub](https://github.com/swag617/SwagElevators)

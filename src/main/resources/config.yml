@@ -23,8 +23,10 @@ elevators:
   particle-count: 50
 
   # Error messages (only shown when teleport fails)
-  no-floor-above: "&c[SwagElevators] No floor above!"
-  no-floor-below: "&c[SwagElevators] No floor below!"
+  # Note: the plugin prefix is added automatically (and can be overridden via
+  # SwagAPI's prefix panel) — do not include it in these strings.
+  no-floor-above: "&cNo floor above!"
+  no-floor-below: "&cNo floor below!"
 
   # Show the destination floor's name in the action bar after teleporting
   show-floor-name: true

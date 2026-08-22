@@ -32,7 +32,7 @@ public class ElevatorCommand implements CommandExecutor, TabCompleter {
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         // Permission check
         if (!sender.hasPermission("swagelevators.give")) {
-            sender.sendMessage(ChatColor.RED + "[SwagElevators] You don't have permission to use this command!");
+            sender.sendMessage(ChatColor.RED + plugin.prefix() + "You don't have permission to use this command!");
             return true;
         }
 
@@ -40,22 +40,22 @@ public class ElevatorCommand implements CommandExecutor, TabCompleter {
         // Args: "give" (required), player name (required), color (optional), amount (optional)
 
         if (args.length == 0) {
-            sender.sendMessage(ChatColor.RED + "[SwagElevators] Usage: /elevators give <player> [color] [amount]");
-            sender.sendMessage(ChatColor.YELLOW + "[SwagElevators] Available colors: white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red, black");
-            sender.sendMessage(ChatColor.YELLOW + "[SwagElevators] Amount: 1-64 (default: 1)");
+            sender.sendMessage(ChatColor.RED + plugin.prefix() + "Usage: /elevators give <player> [color] [amount]");
+            sender.sendMessage(ChatColor.YELLOW + plugin.prefix() + "Available colors: white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red, black");
+            sender.sendMessage(ChatColor.YELLOW + plugin.prefix() + "Amount: 1-64 (default: 1)");
             return true;
         }
 
         // First arg must be "give"
         if (!args[0].equalsIgnoreCase("give")) {
-            sender.sendMessage(ChatColor.RED + "[SwagElevators] Unknown subcommand: " + args[0]);
-            sender.sendMessage(ChatColor.YELLOW + "[SwagElevators] Usage: /elevators give <player> [color] [amount]");
+            sender.sendMessage(ChatColor.RED + plugin.prefix() + "Unknown subcommand: " + args[0]);
+            sender.sendMessage(ChatColor.YELLOW + plugin.prefix() + "Usage: /elevators give <player> [color] [amount]");
             return true;
         }
 
         // Second arg must be player name
         if (args.length < 2) {
-            sender.sendMessage(ChatColor.RED + "[SwagElevators] Usage: /elevators give <player> [color] [amount]");
+            sender.sendMessage(ChatColor.RED + plugin.prefix() + "Usage: /elevators give <player> [color] [amount]");
             return true;
         }
 
@@ -63,7 +63,7 @@ public class ElevatorCommand implements CommandExecutor, TabCompleter {
         Player target = Bukkit.getPlayer(playerName);
 
         if (target == null) {
-            sender.sendMessage(ChatColor.RED + "[SwagElevators] Player not found: " + playerName);
+            sender.sendMessage(ChatColor.RED + plugin.prefix() + "Player not found: " + playerName);
             return true;
         }
 
@@ -75,8 +75,8 @@ public class ElevatorCommand implements CommandExecutor, TabCompleter {
             Material parsedColor = parseShulkerColor(colorArg);
 
             if (parsedColor == null) {
-                sender.sendMessage(ChatColor.RED + "[SwagElevators] Invalid color: " + args[2]);
-                sender.sendMessage(ChatColor.YELLOW + "[SwagElevators] Available colors: white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red, black");
+                sender.sendMessage(ChatColor.RED + plugin.prefix() + "Invalid color: " + args[2]);
+                sender.sendMessage(ChatColor.YELLOW + plugin.prefix() + "Available colors: white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red, black");
                 return true;
             }
 
@@ -91,12 +91,12 @@ public class ElevatorCommand implements CommandExecutor, TabCompleter {
                 amount = Integer.parseInt(args[3]);
 
                 if (amount < 1 || amount > 64) {
-                    sender.sendMessage(ChatColor.RED + "[SwagElevators] Amount must be between 1 and 64!");
+                    sender.sendMessage(ChatColor.RED + plugin.prefix() + "Amount must be between 1 and 64!");
                     return true;
                 }
             } catch (NumberFormatException e) {
-                sender.sendMessage(ChatColor.RED + "[SwagElevators] Invalid amount: " + args[3]);
-                sender.sendMessage(ChatColor.YELLOW + "[SwagElevators] Amount must be a number between 1 and 64!");
+                sender.sendMessage(ChatColor.RED + plugin.prefix() + "Invalid amount: " + args[3]);
+                sender.sendMessage(ChatColor.YELLOW + plugin.prefix() + "Amount must be a number between 1 and 64!");
                 return true;
             }
         }
@@ -109,18 +109,18 @@ public class ElevatorCommand implements CommandExecutor, TabCompleter {
 
         String plural = amount > 1 ? "s" : "";
         if (leftover.isEmpty()) {
-            target.sendMessage(ChatColor.GREEN + "[SwagElevators] You received " + amount + " elevator shulker" + plural + "!");
+            target.sendMessage(ChatColor.GREEN + plugin.prefix() + "You received " + amount + " elevator shulker" + plural + "!");
             if (!target.equals(sender)) {
-                sender.sendMessage(ChatColor.GREEN + "[SwagElevators] Gave " + amount + " elevator shulker" + plural + " to " + target.getName());
+                sender.sendMessage(ChatColor.GREEN + plugin.prefix() + "Gave " + amount + " elevator shulker" + plural + " to " + target.getName());
             }
         } else {
             // Drop anything that couldn't fit in inventory
             for (ItemStack remaining : leftover.values()) {
                 target.getWorld().dropItemNaturally(target.getLocation(), remaining);
             }
-            target.sendMessage(ChatColor.YELLOW + "[SwagElevators] Inventory full! Some elevator shulkers were dropped at your feet.");
+            target.sendMessage(ChatColor.YELLOW + plugin.prefix() + "Inventory full! Some elevator shulkers were dropped at your feet.");
             if (!target.equals(sender)) {
-                sender.sendMessage(ChatColor.YELLOW + "[SwagElevators] Gave elevator shulkers to " + target.getName() + " (some dropped on ground)");
+                sender.sendMessage(ChatColor.YELLOW + plugin.prefix() + "Gave elevator shulkers to " + target.getName() + " (some dropped on ground)");
             }
         }
 

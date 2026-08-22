@@ -50,7 +50,7 @@ public class DyeListener implements Listener {
 
         // Check permission
         if (!player.hasPermission("swagelevators.dye")) {
-            player.sendMessage(ChatColor.RED + "[SwagElevators] You don't have permission to dye elevators!");
+            player.sendMessage(ChatColor.RED + plugin.prefix() + "You don't have permission to dye elevators!");
             event.setCancelled(true);
             return;
         }
@@ -94,7 +94,7 @@ public class DyeListener implements Listener {
             item.setAmount(item.getAmount() - 1);
         }
 
-        player.sendMessage(ChatColor.GREEN + "[SwagElevators] Elevator dyed!");
+        player.sendMessage(ChatColor.GREEN + plugin.prefix() + "Elevator dyed!");
     }
 
     /**

@@ -210,13 +210,13 @@ public class ElevatorManager {
         Location destination = findElevatorAbove(currentElevator);
 
         if (destination == null) {
-            String message = plugin.getConfig().getString("elevators.no-floor-above", "&c[SwagElevators] No floor above!");
-            player.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
+            String message = plugin.getConfig().getString("elevators.no-floor-above", "&cNo floor above!");
+            player.sendMessage(ChatColor.RED + plugin.prefix() + ChatColor.translateAlternateColorCodes('&', message));
             return;
         }
 
         if (!isSafeDestination(destination)) {
-            player.sendMessage(ChatColor.RED + "[SwagElevators] Destination blocked!");
+            player.sendMessage(ChatColor.RED + plugin.prefix() + "Destination blocked!");
             return;
         }
 
@@ -235,13 +235,13 @@ public class ElevatorManager {
         Location destination = findElevatorBelow(currentElevator);
 
         if (destination == null) {
-            String message = plugin.getConfig().getString("elevators.no-floor-below", "&c[SwagElevators] No floor below!");
-            player.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
+            String message = plugin.getConfig().getString("elevators.no-floor-below", "&cNo floor below!");
+            player.sendMessage(ChatColor.RED + plugin.prefix() + ChatColor.translateAlternateColorCodes('&', message));
             return;
         }
 
         if (!isSafeDestination(destination)) {
-            player.sendMessage(ChatColor.RED + "[SwagElevators] Destination blocked!");
+            player.sendMessage(ChatColor.RED + plugin.prefix() + "Destination blocked!");
             return;
         }
 

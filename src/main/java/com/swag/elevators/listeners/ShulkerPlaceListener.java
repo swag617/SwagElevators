@@ -89,7 +89,7 @@ public class ShulkerPlaceListener implements Listener {
         shulker.update();
 
         plugin.getLogger().info("[SwagElevators] Elevator tagged at " + block.getLocation());
-        event.getPlayer().sendMessage(ChatColor.GREEN + "[SwagElevators] Elevator placed!");
+        event.getPlayer().sendMessage(ChatColor.GREEN + plugin.prefix() + "Elevator placed!");
     }
 
     private String generateChainId(Block block) {

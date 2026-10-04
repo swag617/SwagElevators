@@ -1,5 +1,6 @@
 package com.swag.elevators;
 
+import com.SwagDev.SwagAPI.api.IConfigMigrationService;
 import com.SwagDev.SwagAPI.api.IPrefixService;
 import com.swag.elevators.command.ElevatorCommand;
 import com.swag.elevators.listeners.DyeListener;
@@ -26,11 +27,19 @@ public class SwagElevatorsPlugin extends JavaPlugin {
         // Save default config
         saveDefaultConfig();
 
-        // Resolve optional SwagAPI prefix override service (soft dependency —
-        // safe no-op if SwagAPI isn't installed or hasn't registered the service yet)
+        // Resolve optional SwagAPI services (soft dependency — safe no-op if SwagAPI isn't
+        // installed or hasn't registered these services yet)
         ServicesManager servicesManager = getServer().getServicesManager();
         RegisteredServiceProvider<IPrefixService> prefixProvider = servicesManager.getRegistration(IPrefixService.class);
         prefixService = (prefixProvider != null) ? prefixProvider.getProvider() : null;
+
+        // Merges any config keys added in a plugin update into an existing on-disk config.yml
+        // (saveDefaultConfig() above only ever writes the bundled default once, on first install).
+        RegisteredServiceProvider<IConfigMigrationService> cfgMigProvider =
+                servicesManager.getRegistration(IConfigMigrationService.class);
+        if (cfgMigProvider != null) {
+            cfgMigProvider.getProvider().migrate(this);
+        }
 
         // Initialize manager
         elevatorManager = new ElevatorManager(this);
